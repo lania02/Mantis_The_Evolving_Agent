@@ -1,0 +1,52 @@
+# 追加到你的 config.yaml 里（Matins 会忽略不认识的顶层块，`fish:` 由 roam/ping 自己读）
+fish:
+  # 今天去哪几个地方。名字来自 matins/fish_core.py 的 PLACES，
+  # 也可以在同文件的 custom_places 里加自己的。
+  places:
+    - hf_daily          # http  当天投票最高的论文
+    - github_trending   # http  工程侧已经在动的东西
+    # - reddit_ml       # http  2026-11 起匿名 JSON 基本都 403，能通再加回
+    - arxiv_new         # http  官方新投稿
+    - x_list            # queue 需要登录 -> 交给 DSH
+    - openreview        # queue 审稿中的稿子，提前半个学期看到风向
+    # - bili_follow     # queue 中文社区信号，3 天一次就够
+
+  # 你的方向。默认复用 Matins 已有的 interest_seed.md，别维护两份。
+  direction_file: prompts/interest_seed.md
+
+  # 人格文件：决定"像不像一个博士生"，比提示词模板更重要。
+  persona_file: prompts/fish_persona.md
+
+  # 一天最多往笔记里放几条。少比多好：12 条里能点开 2 条就算成功。
+  max_items_per_day: 12
+
+  # 写笔记时要不要让模型给每条补"为什么和你有关 + 一个可验证的小问题"。
+  # 关掉也照常出笔记，只是干一点。
+  notes_llm: true
+
+  # 需要浏览器的任务交给哪个 DSH profile（那边要装好 dsh-chrome-use）
+  dsh_profile: headless
+  dsh_timeout_sec: 420
+
+  # 打扰预算：这一段决定它像"靠谱的博士生"还是"烦人的推送号"
+  policy:
+    max_per_day: 3
+    min_gap_minutes: 90
+    quiet_start_hour: 23
+    quiet_end_hour: 8
+    weekend: true
+    back_off_after_ignored: 3    # 连续 3 次没回 -> 安静一天
+    back_off_hours: 24
+    max_followups: 2             # 同一个问题最多追问两次
+    min_score: 0.30              # 东西不够相关就不要打扰
+    max_chars: 420               # 一条消息的上限（中文约 180 字）
+
+  # 自定义地点：字段同 fish_core.Place
+  # custom_places:
+  #   - name: "某课题组 news"
+  #     url: "https://example-lab.example/news"
+  #     backend: queue
+  #     why: "他们下一步要做什么，通常先写在自己主页上"
+  #     cadence_days: 7
+  #     weight: 0.8
+  #     ask: "列出最近一个月的新论文/新项目，给出标题、链接、一句话"
